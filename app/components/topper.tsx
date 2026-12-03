@@ -7,10 +7,10 @@ export default function Topper() {
     <div className={styles.topper}>
       <h3>Our sites are pretty & so is our code. Find out how fast we rank.</h3>
       <div className={styles.socials}>
-        <a href="www.facebook.com/freelancejordan">
+        <a href="https://www.facebook.com/freelancejordan">
           <FacebookIcon />
         </a>
-        <a href="www./freelancejordan">
+        <a href="https://www.instagram.com/freelancejordan">
           <InstagramIcon />
         </a>
       </div>
