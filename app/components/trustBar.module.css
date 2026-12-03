@@ -60,3 +60,15 @@
   font-family: var(--font-advercase);
   line-height: 0.85;
 }
+
+@media (max-width: 490px) {
+  .bar {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+  }
+  .message {
+    font-size: 1.3rem;
+    min-width: 100px;
+  }
+}
