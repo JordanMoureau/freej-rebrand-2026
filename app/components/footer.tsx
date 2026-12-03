@@ -54,7 +54,7 @@ export default function Footer() {
 
         <div className={styles.footerSocials}>
           <a
-            href="YOUR_INSTAGRAM_URL"
+            href="https://www.instagram.com/freelancejordan/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -63,7 +63,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="YOUR_FACEBOOK_URL"
+            href="https://www.facebook.com/freelancejordan/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
