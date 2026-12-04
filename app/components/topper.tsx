@@ -10,7 +10,7 @@ export default function Topper() {
         <a href="https://www.facebook.com/freelancejordan">
           <FacebookIcon />
         </a>
-        <a href="https://www.instagra.com/freelancejordan">
+        <a href="https://www.instagram.com/freelancejordan">
           <InstagramIcon />
         </a>
       </div>
