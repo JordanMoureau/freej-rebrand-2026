@@ -15,7 +15,7 @@ import styles from "./portfolio.module.css";
 const siteUrl = "https://freelancejordan.com/";
 const pageUrl = new URL("/freej-portfolio", siteUrl).href;
 
-const title = "Web Design, Branding & Mobile App Portfolio | Freelance Jordan";
+const title = "Designs of Freelance Jordan | Websites, Brands, and Apps";
 const description =
   "Explore Jordan Moureau’s websites, brand identities, and mobile app concepts, from New Love Coffee’s Shopify store to COPPA’s butcher shop identity and Gather’s ordering app.";
 

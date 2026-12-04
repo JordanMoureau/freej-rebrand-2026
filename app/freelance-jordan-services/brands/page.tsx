@@ -18,8 +18,7 @@ const webpageId = `${pageUrl}#webpage`;
 const serviceId = `${pageUrl}#service`;
 const organizationId = `${siteUrl}#organization`;
 
-const title =
-  "Logo & Brand Identity Design in Atlanta and Alpharetta | Freelance Jordan";
+const title = "Brand Designer in Atlanta and Alpharetta | Freelance Jordan";
 const description =
   "Custom logo and brand identity design for Atlanta and Alpharetta businesses. Get a logo, color palette, typography, and a practical guide for using them.";
 

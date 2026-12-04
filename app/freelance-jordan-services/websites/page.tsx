@@ -18,8 +18,7 @@ const shareImage = new URL("/Angelosdesign.png", siteUrl).href;
 const shareImageAlt =
   "Custom restaurant website design for Angelo’s Ristorante.";
 
-const title =
-  "Atlanta & Alpharetta Web Design and Development | Freelance Jordan";
+const title = "Atlanta & Alpharetta Custom Websites | Freelance Jordan";
 const description =
   "Custom websites for Atlanta and Alpharetta businesses. Work directly with Jordan on design, development, and SEO. Request a proposal for your website.";
 

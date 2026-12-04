@@ -18,7 +18,7 @@ const pageUrl = new URL("/freelance-jordan-services/seo-strategies", siteUrl)
   .href;
 const shareImage = new URL("/freelance-jordan.png", siteUrl).href;
 
-const title = "Local SEO Services in Alpharetta & Atlanta | Freelance Jordan";
+const title = "SEO Services in Alpharetta & Atlanta | Freelance Jordan";
 const description =
   "Work directly with Jordan on local SEO, technical fixes, and service-page content for your Alpharetta or Atlanta business. Get a proposal built around what you want to sell.";
 
