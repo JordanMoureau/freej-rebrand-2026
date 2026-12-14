@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Libre_Baskerville } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Topper from "./components/topper";
 import Footer from "./components/footer";
@@ -65,8 +66,24 @@ export default function RootLayout({
       className={`${advercase.variable} ${helloOrganic.variable} ${libreBaskerville.variable}`}
     >
       <body>
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-SVBH3QFQSY"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-SVBH3QFQSY');
+          `}
+        </Script>
+
         <Topper />
-        {children} <Footer />
+        {children}
+        <Footer />
       </body>
     </html>
   );

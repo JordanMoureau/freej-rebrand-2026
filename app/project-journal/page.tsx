@@ -9,6 +9,8 @@ import ContactForm from "../components/contactForm";
 import Swiggle from "../components/svgSwiggle";
 import JsonLd from "../components/JsonLd";
 
+import { posts } from "./posts";
+
 import home from "../page.module.css";
 import styles from "./projectJournal.module.css";
 
@@ -17,19 +19,23 @@ const pageUrl = new URL("/project-journal", siteUrl).href;
 const shareImage = new URL("/freelance-jordan.png", siteUrl).href;
 
 const title = "Project Journal | Web Design & SEO Notes | Freelance Jordan";
+
 const description =
   "Notes from Jordan’s web design and SEO projects. See how local service content, custom websites, and ecommerce SEO changed what customers found on Google.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
+
   alternates: {
     canonical: pageUrl,
   },
+
   robots: {
     index: true,
     follow: true,
   },
+
   openGraph: {
     type: "website",
     siteName: "Freelance Jordan",
@@ -44,6 +50,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+
   twitter: {
     card: "summary",
     title,
@@ -57,51 +64,7 @@ export const metadata: Metadata = {
   },
 };
 
-const posts = [
-  {
-    id: "local-seo-before-a-redesign",
-    category: "Local SEO",
-    date: "November 2026",
-    caseStudyHref: "/seo-case-studies#local-cleaning-services",
-    title: "What can you do for SEO while the new website is being built?",
-    paragraphs: [
-      "One cleaning company had a redesign in the works and an existing site that earned just 16 organic clicks in the earlier comparison period. That site was still the one customers found on Google, so that’s where I started.",
-      "I worked on the service content and local search visibility before the redesign went live. In the three-month comparison, organic clicks rose from 16 to 130. If you’re planning a rebuild, your current service pages are worth a look. They may be able to bring people to your business while the new site takes shape.",
-    ],
-    image: "/portfolio-06.png",
-    width: 731,
-    height: 982,
-  },
-  {
-    id: "more-clicks-lower-average-position",
-    category: "Ecommerce SEO",
-    date: "November 2026",
-    caseStudyHref: "/seo-case-studies#fine-jewelry-retail",
-    title:
-      "Why a jewelry shop’s clicks went up while its average ranking slipped",
-    paragraphs: [
-      "A fine jewelry retailer wanted to reach shoppers beyond its local market. As the shop started appearing in more than 30 national keyword categories, its average Google position moved from 14.9 to 16.8.",
-      "Taken alone, that looks like a setback. But the average now included a wider range of searches. Impressions climbed from 13,100 to 29,900, and the shop earned 210 more organic clicks. For a retailer trying to reach new shoppers, that broader picture matters.",
-    ],
-    image: "/portfolio-05.png",
-    width: 1502,
-    height: 983,
-  },
-  {
-    id: "when-to-rebuild-a-website",
-    category: "Website strategy",
-    date: "November 2026",
-    caseStudyHref: "/seo-case-studies#outdoor-playspace-design",
-    title: "When is it time to stop tweaking the old website?",
-    paragraphs: [
-      "For an outdoor playspace designer, the first round of SEO on an existing WordPress site took organic clicks from 21 to 49. More people were clicking through, but the site was still appearing for the same set of keywords.",
-      "When growth flattened and the range of searches stayed narrow, I recommended putting the next round of work into a rebuild. That was the decision the numbers helped us make: where the client’s next dollar would be better spent.",
-    ],
-    image: "/portfolio-08.png",
-    width: 1694,
-    height: 994,
-  },
-];
+/* STRUCTURED DATA */
 
 const author = {
   "@type": "Person",
@@ -127,36 +90,67 @@ const journalSchema = {
       name: title,
       description,
       inLanguage: "en-US",
+
       isPartOf: {
         "@type": "WebSite",
         "@id": `${siteUrl}#website`,
         name: "Freelance Jordan",
         url: siteUrl,
       },
-      mainEntity: { "@id": `${pageUrl}#journal-entries` },
+
+      mainEntity: {
+        "@id": `${pageUrl}#journal-entries`,
+      },
     },
+
     {
       "@type": "Blog",
       "@id": `${pageUrl}#journal-entries`,
+      url: pageUrl,
       name: "Project Journal",
       description,
       author,
       publisher,
       inLanguage: "en-US",
-      blogPost: posts.map((post) => ({
-        "@type": "BlogPosting",
-        "@id": `${pageUrl}#${post.id}`,
-        url: `${pageUrl}#${post.id}`,
-        headline: post.title,
-        articleSection: post.category,
-        articleBody: post.paragraphs.join("\n\n"),
-        author: { "@id": author["@id"] },
-        publisher: { "@id": publisher["@id"] },
-        isPartOf: { "@id": `${pageUrl}#journal-entries` },
-      })),
+
+      blogPost: posts.map((post) => {
+        const articleUrl = new URL(`/project-journal/${post.slug}`, siteUrl)
+          .href;
+
+        return {
+          "@type": "BlogPosting",
+          "@id": `${articleUrl}#article`,
+          url: articleUrl,
+          headline: post.title,
+          description: post.description,
+          articleSection: post.category,
+          image: new URL(post.image, siteUrl).href,
+          datePublished: post.datePublished,
+          dateModified: post.dateModified,
+
+          author: {
+            "@id": author["@id"],
+          },
+
+          publisher: {
+            "@id": publisher["@id"],
+          },
+
+          isPartOf: {
+            "@id": `${pageUrl}#journal-entries`,
+          },
+
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": articleUrl,
+          },
+        };
+      }),
     },
   ],
 };
+
+/* JOURNAL PAGE */
 
 export default function ProjectJournal() {
   return (
@@ -168,6 +162,8 @@ export default function ProjectJournal() {
       </div>
 
       <main id="main-content">
+        {/* HERO */}
+
         <header className={styles.hero}>
           <div className={styles.inner}>
             <p className={styles.script}>From my desk</p>
@@ -193,6 +189,8 @@ export default function ProjectJournal() {
           </div>
         </header>
 
+        {/* JOURNAL ENTRIES */}
+
         <section
           id="journal-entries"
           className={styles.journal}
@@ -216,55 +214,79 @@ export default function ProjectJournal() {
           </div>
 
           <div className={styles.postList}>
-            {posts.map((post, index) => (
-              <article
-                id={post.id}
-                key={post.id}
-                className={`${styles.post} ${
-                  index % 2 !== 0 ? styles.postReverse : ""
-                }`}
-                aria-labelledby={`${post.id}-title`}
-              >
-                <div className={styles.imageSide}>
-                  <Image
-                    className={styles.image}
-                    src={post.image}
-                    alt=""
-                    width={post.width}
-                    height={post.height}
-                    sizes="(max-width: 760px) 100vw, 50vw"
-                  />
-                </div>
+            {posts.map((post, index) => {
+              const articleHref = `/project-journal/${post.slug}`;
 
-                <div className={styles.copySide}>
-                  <div className={styles.copyInner}>
-                    <div className={styles.meta}>
-                      <span className={styles.category}>{post.category}</span>
-                      <span className={styles.date}>{post.date}</span>
-                    </div>
-
-                    <h3 id={`${post.id}-title`}>{post.title}</h3>
-
-                    <div className={styles.bodyCopy}>
-                      {post.paragraphs.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-
+              return (
+                <article
+                  id={post.slug}
+                  key={post.slug}
+                  className={`${styles.post} ${
+                    index % 2 !== 0 ? styles.postReverse : ""
+                  }`}
+                  aria-labelledby={`${post.slug}-title`}
+                >
+                  <div className={styles.imageSide}>
                     <Link
-                      href={post.caseStudyHref}
-                      className={styles.readMore}
-                      aria-label={`See the case study results for “${post.title}”`}
+                      href={articleHref}
+                      className={styles.imageLink}
+                      aria-label={`Read “${post.title}”`}
                     >
-                      See the case study results
-                      <span aria-hidden="true">→</span>
+                      <Image
+                        className={styles.image}
+                        src={post.image}
+                        alt={post.imageAlt}
+                        width={post.width}
+                        height={post.height}
+                        sizes="(max-width: 760px) 100vw, 50vw"
+                      />
                     </Link>
                   </div>
-                </div>
-              </article>
-            ))}
+
+                  <div className={styles.copySide}>
+                    <div className={styles.copyInner}>
+                      <div className={styles.meta}>
+                        <span className={styles.category}>{post.category}</span>
+
+                        {post.datePublished ? (
+                          <time
+                            className={styles.date}
+                            dateTime={post.datePublished}
+                          >
+                            {post.date}
+                          </time>
+                        ) : (
+                          <span className={styles.date}>{post.date}</span>
+                        )}
+                      </div>
+
+                      <h3 id={`${post.slug}-title`}>
+                        <Link href={articleHref} className={styles.titleLink}>
+                          {post.title}
+                        </Link>
+                      </h3>
+
+                      <div className={styles.bodyCopy}>
+                        <p>{post.excerpt}</p>
+                      </div>
+
+                      <Link
+                        href={articleHref}
+                        className={styles.readMore}
+                        aria-label={`Read the full article: ${post.title}`}
+                      >
+                        Read the full article
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
+
+        {/* CLOSER */}
 
         <CloserBar
           heading="Let’s talk about your website."
@@ -272,6 +294,8 @@ export default function ProjectJournal() {
           blurb="Send me your site and tell me where things feel stuck. Maybe a service you want to book more often barely shows up on Google, or you’re deciding whether your current site is worth another round of work. That’s a good place for us to start."
           bannerHref="#contact-jordan"
         />
+
+        {/* CONTACT */}
 
         <div
           id="contact-jordan"
