@@ -230,13 +230,6 @@ export default async function JournalArticle({ params }: PageProps) {
           </div>
         </article>
 
-        <CloserBar
-          heading="Let’s talk about your website."
-          subheading="What would you like it to do better?"
-          blurb="Send me your site and tell me where things feel stuck."
-          bannerHref="#contact-jordan"
-        />
-
         <div id="contact-jordan" className={home.contactFormHome}>
           <ContactForm />
         </div>

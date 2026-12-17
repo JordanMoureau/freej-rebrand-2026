@@ -53,6 +53,10 @@ export const metadata: Metadata = {
   title: "Freelance Jordan",
   description:
     "Web design, development, branding, media and SEO by Jordan Moureau.",
+  other: {
+    "business-profile-verification":
+      "iqxEzK2mDCDqNQZFOXVEF7VJfKwoLYLizNzgX5RW0TQ",
+  },
 };
 
 export default function RootLayout({
